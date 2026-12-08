@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,6 +28,45 @@ const HOME_META = {
 const sourceHtml = readFileSync(join(distDir, "index.html"), "utf8");
 
 writeFileSync(join(distDir, "index.html"), withMetadata(sourceHtml, HOME_META));
+
+const privacyDir = join(distDir, "privacy-policy");
+mkdirSync(privacyDir, { recursive: true });
+writeFileSync(
+  join(privacyDir, "index.html"),
+  withMetadata(sourceHtml, {
+    title: "Chính sách quyền riêng tư | CyberDX",
+    description: "Chính sách quyền riêng tư của CyberDX: thông tin thu thập, mục đích sử dụng, bảo mật và quyền của người dùng.",
+    image: DEFAULT_IMAGE,
+    slug: "privacy-policy",
+    type: "website",
+  })
+);
+
+const termsDir = join(distDir, "terms-of-service");
+mkdirSync(termsDir, { recursive: true });
+writeFileSync(
+  join(termsDir, "index.html"),
+  withMetadata(sourceHtml, {
+    title: "Điều khoản dịch vụ | CyberDX",
+    description: "Điều khoản dịch vụ CyberDX: phạm vi dịch vụ, trách nhiệm người dùng và các quy định khi sử dụng.",
+    image: DEFAULT_IMAGE,
+    slug: "terms-of-service",
+    type: "website",
+  })
+);
+
+const deletionDir = join(distDir, "data-deletion");
+mkdirSync(deletionDir, { recursive: true });
+writeFileSync(
+  join(deletionDir, "index.html"),
+  withMetadata(sourceHtml, {
+    title: "Hướng dẫn xóa dữ liệu người dùng | CyberDX",
+    description: "Hướng dẫn yêu cầu xóa dữ liệu cá nhân và ngắt kết nối CyberDX trên Facebook.",
+    image: DEFAULT_IMAGE,
+    slug: "data-deletion",
+    type: "website",
+  })
+);
 
 console.log(`Generated metadata for the product landing page using ${SITE_URL}`);
 

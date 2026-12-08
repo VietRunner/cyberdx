@@ -45,8 +45,8 @@ const NAV_LINKS: NavLinkItem[] = [
       { label: "Case Studies", slug: "case-studies", href: "/case-studies/" },
       { label: "Careers", slug: "career", href: "/career/" },
       { label: "News & Articles", slug: "blog", href: "/blog/" },
-      { label: "Terms of Service", slug: "dieu-khoan-su-dung", href: "/dieu-khoan-su-dung/" },
-      { label: "Privacy Policy", slug: "chinh-sach-bao-mat", href: "/chinh-sach-bao-mat/" },
+      { label: "Terms of Service", slug: "terms-of-service", href: "/terms-of-service" },
+      { label: "Privacy Policy", slug: "privacy-policy", href: "/privacy-policy" },
     ],
   },
   { label: "About", href: "#about" },
@@ -200,7 +200,7 @@ export default function ModernNav({ onContact, onGoHome }: ModernNavProps) {
                           <a
                             key={item.label}
                             href={item.href}
-                            onClick={(e) => handleItemClick(e, item.slug)}
+                            onClick={item.slug === "privacy-policy" || item.slug === "terms-of-service" ? undefined : (e) => handleItemClick(e, item.slug)}
                             className="px-4 py-2.5 text-[13px] font-medium text-white/70 hover:text-white hover:bg-white/5 transition-all duration-200 text-left block cursor-pointer"
                           >
                             {item.label}
@@ -313,7 +313,7 @@ export default function ModernNav({ onContact, onGoHome }: ModernNavProps) {
                         <a
                           key={item.label}
                           href={item.href}
-                          onClick={(e) => handleItemClick(e, item.slug)}
+                          onClick={item.slug === "privacy-policy" || item.slug === "terms-of-service" ? undefined : (e) => handleItemClick(e, item.slug)}
                           className="text-[15px] font-bold text-white/70 hover:text-[#f97316] transition-colors py-1.5 block text-left cursor-pointer"
                         >
                           {item.label}

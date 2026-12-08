@@ -113,6 +113,15 @@ export default function ModernFooter({ onContact, onGoHome }: ModernFooterProps)
             &copy; {currentYear} CyberDX. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
+            <a href="/data-deletion" className="text-white/60 hover:text-white text-xs transition-colors">
+              Xóa dữ liệu
+            </a>
+            <a href="/terms-of-service" className="text-white/60 hover:text-white text-xs transition-colors">
+              Điều khoản dịch vụ
+            </a>
+            <a href="/privacy-policy" className="text-white/60 hover:text-white text-xs transition-colors">
+              Chính sách quyền riêng tư
+            </a>
             <span className="text-white/40 text-xs font-semibold uppercase font-mono tracking-widest">
               Powered by Artificial Intelligence
             </span>
